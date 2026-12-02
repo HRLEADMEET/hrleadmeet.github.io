@@ -210,7 +210,7 @@ function open(html,kind){body.innerHTML=html;sheet.classList.add('open');sheetKi
 function close(){sheet.classList.remove('open');sheetKind=null}
 $('sheetX').onclick=close;
 function tgLink(text){return CONFIG.tg+'?text='+encodeURIComponent(text)}
-function goTG(url){if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,'_blank','noopener')}
+function goTG(url){try{window.lmTrack&&lmTrack('tg_click',{label:'игра: '+url.split('?')[0]})}catch(e){}if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,'_blank','noopener')}
 function summary(){
   var a=st.ans,out=[];
   if(a.niche)out.push('ниша: '+a.niche);if(a.check)out.push('чек: '+fmt(a.check)+' ₽');if(a.team)out.push('продавцов: '+a.team);
@@ -465,5 +465,6 @@ requestAnimationFrame(loop);
 window.__lmGame={st:function(){return st},tick:tick,save:save,check:checkLevel};
 })();
 </script>
+<script src="https://hrleadmeet.github.io/lm-track.js"></script>
 </body>
 </html>
