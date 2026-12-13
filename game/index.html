@@ -121,7 +121,7 @@ var KEY='lm-game-v1',st;
 function fresh(p){return {m:12000,l:0,mt:0,e:0,tl:0,tm:0,deals:0,b:{find:0,research:0,message:0,meet:0,pay:0},lvl:0,pts:0,ans:{},disc:null,prest:p||0,boost:0,ab:null,t:Date.now(),seen:{}}}
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st||!st.b)st=fresh();
-if(!st.ab)st.ab=new URLSearchParams(location.search).get('ab')||(Math.random()<.5?'A':'B');
+if(st.ab!=='A'&&st.ab!=='B')st.ab=(function(q){return q==='A'||q==='B'?q:(Math.random()<.5?'A':'B')})(new URLSearchParams(location.search).get('ab'));
 function save(){st.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function goal(g,extra){try{var p={ab:st.ab,lvl:st.lvl+1};for(var k in extra)p[k]=extra[k];window.ym&&ym(112489964,'reachGoal',g,p)}catch(e){}}
 

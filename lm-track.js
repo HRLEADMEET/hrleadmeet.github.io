@@ -2,11 +2,13 @@
 (function () {
   var U = 'https://script.google.com/macros/s/AKfycbyW7VCHJlMEYMkUILOMjTdTs9J-_qVGXgugsSQyRfR3RXQjvxGPa_xuoEYQ81ZAYU2H/exec';
   var YM = 112489964, sent = 0, last = {};
+  // utm_source comes from the URL, so anyone can set it: keep only safe chars (no "=+-@" formulas for Sheets, no markup)
+  function clean(v) { return String(v || '').replace(/[^\w.\-]/g, '').replace(/^[-.]+/, '').slice(0, 40); }
   function utm() {
     var s = '';
     try {
-      s = new URLSearchParams(location.search).get('utm_source') || '';
-      if (s) sessionStorage.setItem('lm_utm', s); else s = sessionStorage.getItem('lm_utm') || '';
+      s = clean(new URLSearchParams(location.search).get('utm_source'));
+      if (s) sessionStorage.setItem('lm_utm', s); else s = clean(sessionStorage.getItem('lm_utm'));
     } catch (e) {}
     return s || 'direct';
   }
